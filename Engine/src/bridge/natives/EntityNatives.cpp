@@ -562,16 +562,16 @@ void Init()
 
 EHookAction OnEntityFireOutput(CBaseEntity* pCaller, const CEntityIOOutput* pIO, CBaseEntity* pActivator, float flDelay)
 {
-    const auto pHooked = s_hookedOutput.find(pCaller->GetClassname());
+    /*const auto pHooked = s_hookedOutput.find(pCaller->GetClassname());
     if (pHooked == s_hookedOutput.end())
-        return EHookAction::Ignored;
+        return EHookAction::Ignored;*/
 
     const auto name = LowercaseString(pIO->m_pDesc->m_pName);
 
-    if (std::ranges::find(pHooked->second, name) == pHooked->second.end())
+    /*if (std::ranges::find(pHooked->second, name) == pHooked->second.end())
     {
         return EHookAction::Ignored;
-    }
+    }*/
 
     return forwards::OnEntityFireOutput->Invoke(pCaller, name.c_str(), pActivator, flDelay);
 }
